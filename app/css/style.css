@@ -1,0 +1,193 @@
+@import 'tailwindcss';
+
+/* Additional styles */
+@import './additional-styles/utility-patterns.css' layer(components);
+@import './additional-styles/theme.css';
+
+@plugin "@tailwindcss/forms" {
+  strategy: base;
+}
+
+@theme {
+  --font-inter: var(--font-inter), sans-serif;
+  --font-nacelle: var(--font-nacelle), sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5384;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5715;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.5333;
+  --text-base--letter-spacing: -0.0125em;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5;
+  --text-lg--letter-spacing: -0.0125em;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.5;
+  --text-xl--letter-spacing: -0.0125em;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.415;
+  --text-2xl--letter-spacing: -0.0268em;
+  --text-3xl: 1.75rem;
+  --text-3xl--line-height: 1.3571;
+  --text-3xl--letter-spacing: -0.0268em;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 1.1;
+  --text-4xl--letter-spacing: -0.0268em;
+  --text-5xl: 3.5rem;
+  --text-5xl--line-height: 1;
+  --text-5xl--letter-spacing: -0.0268em;
+  --text-6xl: 4rem;
+  --text-6xl--line-height: 1;
+  --text-6xl--letter-spacing: -0.0268em;
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1;
+  --text-7xl--letter-spacing: -0.0268em;
+
+  --animate-shine: shine 5s ease-in-out 500ms infinite;
+  --animate-gradient: gradient 6s linear infinite;
+
+  @keyframes shine {
+    0% {
+      top: 0;
+      transform: scaleY(5);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.8;
+    }
+    20% {
+      top: 100%;
+      transform: scaleY(10);
+      opacity: 0;
+    }
+    100% {
+      top: 100%;
+      transform: scaleY(1);
+      opacity: 0;
+    }
+  }
+  @keyframes gradient {
+    to {
+      background-position: 200% center;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-900, currentColor);
+  }
+}
+
+/* Site theme overrides: modern brown/amber brand palette */
+:root {
+  --site-bg: #F8FAFC;
+  --site-accent-start: #4A2E2B;
+  --site-accent-end: #78350F;
+  --btn-bg: #78350F;
+  --btn-bg-hover: #5f2a0d;
+  --btn-text: #ffffff;
+  --text-charcoal: #1E293B;
+  --text-muted: #475569;
+  --surface-border: #E2E8F0;
+  --surface: #ffffff;
+  --dark-surface: #0F172A;
+  --dark-surface-alt: #111827;
+  --card-shadow: 0 24px 80px rgba(15, 23, 42, 0.08);
+}
+
+html, body {
+  background-color: var(--site-bg) !important;
+  color: var(--text-charcoal) !important;
+}
+
+.text-white {
+  color: #ffffff !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: initial !important;
+  background-clip: initial !important;
+}
+
+.text-white\/50 {
+  color: rgba(255,255,255,0.5) !important;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-900, currentColor);
+  }
+}
+
+/* --- LEAVE THIS EXACTLY AS IT WAS (Your Primary Styles) --- */
+.btn,
+button,
+input[type="button"],
+input[type="submit"],
+.btn-sm {
+  background: linear-gradient(180deg, var(--btn-bg), var(--btn-bg-hover)) !important;
+  color: var(--btn-text) !important;
+  -webkit-text-fill-color: var(--btn-text) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover,
+button:hover,
+.btn:focus,
+button:focus {
+  background: linear-gradient(180deg, var(--btn-bg-hover), var(--btn-bg)) !important;
+  transform: translateY(-1px);
+}
+
+/* --- FIXED SECONDARY BUTTON (Highly Visible & Sharp) --- */
+.btn-secondary, 
+a.btn-secondary {
+  /* This forces the transparent background and brown border over the global gradient */
+  background: transparent !important;
+  background-image: none !important; 
+  
+  /* Hardcoding the primary brown color for perfect visibility */
+  color: #4A2E2B !important;
+  -webkit-text-fill-color: #4A2E2B !important;
+  
+  /* A solid 2px border makes it crisp and easy to see */
+  border: 2px solid #4A2E2B !important;
+}
+
+/* Hover effect for the secondary button */
+.btn-secondary:hover,
+a.btn-secondary:hover {
+  background: rgba(74, 46, 43, 0.1) !important; /* Soft brown tint on hover */
+  transform: translateY(-1px);
+}
+
+.surface-card {
+  border: 1px solid var(--surface-border);
+  background-color: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.surface-card-dark {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background-color: rgba(15, 23, 42, 0.82);
+  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.35);
+}
